@@ -1,24 +1,24 @@
 import type { Experience } from "../types";
 
 export const experiences: Experience[] = [
-    // TODO AL : Add this back in after onboarding
-    // {
-    //     company: "Morgan Stanley",
-    //     location: "Minneapolis, MN",
-    //     roles: [
-    //         {
-    //             title: "Senior Software Engineer",
-    //             team: "Parametric Portfolio Management",
-    //             date: "2026 - Present",
-    //             impact: "Maintained trading tools used by portfolio managers at Parametric",
-    //             tags: [
-    //                 "Java",
-    //                 "AWS",
-    //                 "Agile"
-    //             ]
-    //         }
-    //     ]
-    // },
+    {
+        company: "Morgan Stanley",
+        location: "Minneapolis, MN",
+        roles: [
+            {
+                title: "Senior Software Engineer",
+                team: "Parametric Portfolio Management",
+                date: "2026 - Present",
+                impact: "Build and maintain trading software used by portfolio managers at Parametric, running on AWS ECS services built with Spring Boot and Java.",
+                tags: [
+                    "Java",
+                    "Spring Boot",
+                    "AWS",
+                    "ECS"
+                ]
+            }
+        ]
+    },
     {
         company: "Capital One",
         location: "Remote",
@@ -27,37 +27,34 @@ export const experiences: Experience[] = [
                 title: "Software Engineer",
                 team: "Expense Management",
                 date: "2025 - 2026",
-                impact: "Modernized and maintained a full stack application used by 1000+ customers weekly to manage their business expenses",
+                impact: "Modernized and maintained a full-stack application used by 1000+ customers weekly to manage their business expenses.",
                 tags: [
                     "Python",
                     "Angular",
                     "TypeScript",
-                    "AWS",
-                    "Agile"
+                    "AWS"
                 ]
             },
             {
                 title: "Software Engineer",
                 team: "Business Insights",
                 date: "2024 - 2025",
-                impact: "Architected a net new project to deliver insights to business banking customers",
+                impact: "Architected a new insights product for business banking customers and took it from zero to a working proof of concept.",
                 tags: [
                     "Python",
                     "Angular",
                     "TypeScript",
-                    "AWS",
-                    "Agile"
+                    "AWS"
                 ]
             },
             {
                 title: "Software Engineer",
                 team: "Payments as a Service",
                 date: "2022 - 2024",
-                impact: "Developed and maintained backend services for B2B buyer/supplier information management",
+                impact: "Developed and maintained backend services that manage B2B buyer and supplier information.",
                 tags: [
                     "Python",
-                    "AWS",
-                    "Agile"
+                    "AWS"
                 ]
             }
         ]
@@ -67,39 +64,37 @@ export const experiences: Experience[] = [
         location: "Minneapolis, MN",
         roles: [
             {
+                title: "Scrum Master",
+                team: "Workflow",
+                date: "2022",
+                impact: "Ran the team's Agile ceremonies and coordinated dependencies across teams as business needs changed.",
+                tags: [
+                    "Agile"
+                ]
+            },
+            {
                 title: "Software Engineer",
                 team: "Workflow",
                 date: "2020 - 2022",
-                impact: "Completed multi-year migration \"to the cloud\", revamped integration testing suite to offer better developer confidence on releases",
+                impact: "Worked on the core Workflow platform that served 100% of the company's traffic. Completed a multi-year migration to the cloud and rebuilt the integration test suite so the team could release with more confidence.",
                 tags: [
                     "Java",
                     "Spring Boot",
                     "JUnit",
                     "React",
                     "TypeScript",
-                    "AWS",
-                    "Agile"
-                ]
-            },
-            {
-                title: "Scrum Master",
-                team: "Workflow",
-                date: "2022",
-                impact: "Took ownership of Agile ceremonies, and coordinated cross team dependencies to meet changing business needs.",
-                tags: [
-                    "Agile"
+                    "AWS"
                 ]
             },
             {
                 title: "Associate Software Engineer II",
                 team: "Workflow",
                 date: "2019 - 2020",
-                impact: "Contributed to a long running migration from a legacy XML product to a modern microservices architecture",
+                impact: "Helped move a legacy XML product to a modern microservices architecture.",
                 tags: [
                     "AWS",
                     "Java",
-                    "Spring Boot",
-                    "Agile"
+                    "Spring Boot"
                 ]
             }
         ]
@@ -112,13 +107,12 @@ export const experiences: Experience[] = [
                 title: "Developer I",
                 team:  "Design-It and Desktop Systems",
                 date: "2018 - 2019",
-                impact: "Contributed to the migration of a legacy desktop estimation services into a modern web based application",
+                impact: "Helped move a legacy desktop estimation tool to a modern web application.",
                 tags: [
                     "Angular",
-                    "Typescript",
+                    "TypeScript",
                     "Java",
-                    "Spring Boot",
-                    "Agile"
+                    "Spring Boot"
                 ]
             }
         ]

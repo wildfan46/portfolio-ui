@@ -1,0 +1,13 @@
+export const profile = {
+    name: "Austin Luing",
+    location: "Minnesota, US",
+    summary:
+        "I build backend systems, full-stack tools and small automations that make everyday work easier. I've been shipping software since 2018. These days I work mainly in Java and Spring Boot on AWS, and I'm at home in Python and TypeScript too.",
+    links: {
+        github: "https://github.com/wildfan46",
+        linkedin: "https://www.linkedin.com/in/austin-luing-15136614a/",
+        email: "mailto:wildfan46@gmail.com",
+    },
+    avatar: `${import.meta.env.BASE_URL}avatar.webp`,
+    avatarFallback: `${import.meta.env.BASE_URL}avatar.jpg`,
+};

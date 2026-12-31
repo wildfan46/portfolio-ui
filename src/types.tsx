@@ -18,11 +18,6 @@ export interface Role {
     team: string;
     date: string;
     impact: string;
+    highlights?: string[];
     tags: string[];
-}
-
-export interface Principle {
-    title: string;
-    description: string;
-    icon: React.ReactNode;
 }
