@@ -1,0 +1,38 @@
+import React from 'react';
+import Section from './Section';
+import { experiences } from '../data/experience';
+
+const Experience: React.FC = () => (
+    <Section id="experience" eyebrow="Experience" title="Where I've worked">
+        <ol className="space-y-12">
+            {experiences.map(group => (
+                <li key={group.company} className="grid gap-4 md:grid-cols-[200px_1fr]">
+                    <div>
+                        <h3 className="text-lg font-bold text-white">{group.company}</h3>
+                        <p className="font-mono text-xs text-slate-500">{group.location}</p>
+                    </div>
+                    <ol className="relative space-y-8 border-l border-slate-800 pl-6">
+                        {group.roles.map(role => (
+                            <li key={`${role.title}-${role.date}`} className="relative">
+                                <span className="absolute -left-[29px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-sky-400 bg-[#0b0d12]" />
+                                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                                    <h4 className="font-semibold text-white">{role.title}</h4>
+                                    <span className="font-mono text-xs text-slate-500">{role.date}</span>
+                                </div>
+                                <p className="text-sm text-sky-400">{role.team}</p>
+                                <p className="mt-2 text-sm leading-relaxed text-slate-400">{role.impact}</p>
+                                <ul className="mt-3 flex flex-wrap gap-2">
+                                    {role.tags.map(t => (
+                                        <li key={t} className="rounded bg-slate-800/70 px-2 py-0.5 font-mono text-[10px] text-slate-300">{t}</li>
+                                    ))}
+                                </ul>
+                            </li>
+                        ))}
+                    </ol>
+                </li>
+            ))}
+        </ol>
+    </Section>
+);
+
+export default Experience;

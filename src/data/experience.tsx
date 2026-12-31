@@ -1,24 +1,23 @@
 import type { Experience } from "../types";
 
 export const experiences: Experience[] = [
-    // TODO AL : Add this back in after onboarding
-    // {
-    //     company: "Morgan Stanley",
-    //     location: "Minneapolis, MN",
-    //     roles: [
-    //         {
-    //             title: "Senior Software Engineer",
-    //             team: "Parametric Portfolio Management",
-    //             date: "2026 - Present",
-    //             impact: "Maintained trading tools used by portfolio managers at Parametric",
-    //             tags: [
-    //                 "Java",
-    //                 "AWS",
-    //                 "Agile"
-    //             ]
-    //         }
-    //     ]
-    // },
+    {
+        company: "Morgan Stanley",
+        location: "Minneapolis, MN",
+        roles: [
+            {
+                title: "Senior Software Engineer",
+                team: "Parametric Portfolio Management",
+                date: "2026 - Present",
+                impact: "Maintained trading tools used by portfolio managers at Parametric",
+                tags: [
+                    "Java",
+                    "AWS",
+                    "Agile"
+                ]
+            }
+        ]
+    },
     {
         company: "Capital One",
         location: "Remote",
@@ -115,7 +114,7 @@ export const experiences: Experience[] = [
                 impact: "Contributed to the migration of a legacy desktop estimation services into a modern web based application",
                 tags: [
                     "Angular",
-                    "Typescript",
+                    "TypeScript",
                     "Java",
                     "Spring Boot",
                     "Agile"

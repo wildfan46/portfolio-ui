@@ -14,12 +14,12 @@ export const principles: Principle[] = [
     },
     {
         title: "Observability Matters",
-        icon: <LayoutDashboard size={14} className="text-blue-400" />,
+        icon: <LayoutDashboard size={14} className="text-sky-400" />,
         description: "System health is non-negotiable. Implement comprehensive logging, monitoring, and alerting from day one."
     },
     {
         title: "Calculated Trade-offs",
-        icon: <Scale size={14} className="text-blue-400" />,
+        icon: <Scale size={14} className="text-sky-400" />,
         description: "Every architectural choice (SQL vs NoSQL, Monolith vs Microservice) must be justified by business needs."
     }
 ];
