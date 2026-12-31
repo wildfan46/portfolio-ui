@@ -26,14 +26,15 @@ The source for [austinluing.com](https://www.austinluing.com): a single-page por
 ```
 src/
 ├── components/   # Nav, Hero, Experience, Projects, About (skills), OffTheClock, Contact, EasterEgg
-├── data/         # Site content: profile, experience, projects, skills, offTheClock
+├── data/         # Bundled site content: profile, experience, projects, skills, offTheClock
+├── site/         # Loads content from the BFF and falls back to data/ section by section
 ├── App.tsx       # Page layout and section order
 ├── index.css     # Tailwind import and theme colors and fonts
 └── types.tsx     # Shared types
 public/           # Logo, avatar and social preview images
 ```
 
-Most content changes only touch files in `src/data/`.
+Content comes from the BFF where it serves a section, and from `src/data/` otherwise (see below).
 
 ## Development
 
@@ -42,13 +43,31 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
 npm run lint
+npm test         # run the tests once
+npm run coverage # tests with a coverage report (100% required in CI)
 ```
 
-The contact form posts to `https://api.austinluing.com` by default. Set `VITE_API_URL` to point it elsewhere, or to an empty string to turn the form off.
+Tests use [Vitest](https://vitest.dev) and [Testing Library](https://testing-library.com) and sit next to the code they cover (`*.test.ts` and `*.test.tsx`). The data tests check things like role order and project links, so a content edit that breaks them is worth a second look.
+
+The contact form and the site content use the BFF at `https://api.austinluing.com` by default. Set `VITE_API_URL` to point them elsewhere, or to an empty string to turn both calls off and show only the bundled content.
+
+### Content from the BFF
+
+On load the site makes one call, `GET {VITE_API_URL}?view=site`, and swaps in each section the response contains:
+
+| Response key | Section | Bundled copy |
+| --- | --- | --- |
+| `profile` | Name, location, summary and links (the avatar always comes from the site) | `src/data/profile.ts` |
+| `experience` | Experience | `src/data/experience.tsx` |
+| `projects` | Projects | `src/data/project.tsx` |
+| `skills` | Skills | `src/data/skills.ts` |
+| `offTheClock` | Off the clock | `src/data/offTheClock.ts` |
+
+A section the BFF leaves out, or sends in the wrong shape, keeps its bundled copy. So sections can move to the BFF one at a time; keep the bundled copy in step until the BFF serves it.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which deploys to the Fly.io app `luing-ui` with `flyctl deploy --remote-only`, using the `Dockerfile` and `fly.toml` in this repo.
+Every pull request runs lint, tests with coverage and the build. Pushing to `main` runs the same checks in `.github/workflows/deploy.yml`, then deploys to the Fly.io app `luing-ui` with `flyctl deploy --remote-only`, using the `Dockerfile` and `fly.toml` in this repo.
 
 ## License
 

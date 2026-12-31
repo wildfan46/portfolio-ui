@@ -1,4 +1,6 @@
-export const profile = {
+import type { Profile } from '../types';
+
+export const profile: Profile = {
     name: "Austin Luing",
     location: "Minnesota, US",
     summary:

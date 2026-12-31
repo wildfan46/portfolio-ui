@@ -7,10 +7,20 @@ import Experience from './components/Experience';
 import Contact from './components/Contact';
 import OffTheClock from './components/OffTheClock';
 import EasterEgg from './components/EasterEgg';
-import { profile } from './data/profile';
+import SiteDataProvider from './site/SiteDataProvider';
+import { useSiteData } from './site/context';
+
+const Footer: React.FC = () => {
+    const { profile } = useSiteData();
+    return (
+        <footer className="border-t border-line py-8 text-center font-mono text-xs text-subtle">
+            © {new Date().getFullYear()} {profile.name}
+        </footer>
+    );
+};
 
 const App: React.FC = () => (
-    <>
+    <SiteDataProvider>
         <Nav />
         <main className="mx-auto max-w-5xl px-6">
             <Hero />
@@ -20,11 +30,9 @@ const App: React.FC = () => (
             <OffTheClock />
             <Contact />
         </main>
-        <footer className="border-t border-line py-8 text-center font-mono text-xs text-subtle">
-            © {new Date().getFullYear()} {profile.name}
-        </footer>
+        <Footer />
         <EasterEgg />
-    </>
+    </SiteDataProvider>
 );
 
 export default App;

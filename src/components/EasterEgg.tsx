@@ -18,12 +18,14 @@ const EasterEgg: React.FC = () => {
             console.log('Psst: try the Konami code on the page.');
         }
 
-        let pos = 0;
+        // Keep the last few keys and compare, so an extra key (like a third
+        // ArrowUp) doesn't throw off a real attempt.
+        let recent: string[] = [];
         const onKey = (e: KeyboardEvent) => {
             const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-            pos = key === SEQUENCE[pos] ? pos + 1 : key === SEQUENCE[0] ? 1 : 0;
-            if (pos === SEQUENCE.length) {
-                pos = 0;
+            recent = [...recent, key].slice(-SEQUENCE.length);
+            if (recent.join(',') === SEQUENCE.join(',')) {
+                recent = [];
                 setFound(true);
             }
         };

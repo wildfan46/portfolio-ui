@@ -1,7 +1,4 @@
-export interface SkillGroup {
-    label: string;
-    skills: string[];
-}
+import type { SkillGroup } from '../types';
 
 export const skillGroups: SkillGroup[] = [
     { label: "Backend & Data", skills: ["Java", "Spring Boot", "JUnit", "Python", "Go", "REST APIs", "SQL", "DynamoDB"] },
