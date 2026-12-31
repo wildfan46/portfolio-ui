@@ -71,12 +71,12 @@ const Contact: React.FC = () => {
                         />
                         <div className="flex items-center justify-between text-xs text-subtle">
                             <span>{message.length}/150</span>
-                            {status === 'error' && <span className="text-red-700">That didn't send. Please try again or email me.</span>}
+                            {status === 'error' && <span className="text-red-300">That didn't send. Please try again or email me.</span>}
                             {!enabled && <span>Form is off in this preview.</span>}
                         </div>
                         <button
                             disabled={!enabled || status === 'sending'}
-                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-sage py-3 text-sm font-semibold text-white transition-colors hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-50"
+                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-sage py-3 text-sm font-semibold text-paper transition-colors hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <Send size={16} /> {status === 'sending' ? 'Sending…' : 'Send message'}
                         </button>

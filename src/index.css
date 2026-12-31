@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
-/* Neutral palette taken from the AL logo */
+/* Dark neutral palette based on the AL logo's sage and greys */
 @theme {
-  --color-paper: #f5f5f2;
-  --color-card: #ffffff;
-  --color-ink: #1d201f;
-  --color-muted: #555c5a;
-  --color-subtle: #868d8b;
-  --color-line: #dcdfdc;
-  --color-sage: #606866;
-  --color-sage-dark: #4a5250;
-  --color-mist: #a8b0af;
-  --color-wash: #e8ebe9;
+  --color-paper: #141716;
+  --color-card: #1c201f;
+  --color-ink: #e9ecea;
+  --color-muted: #a9b1af;
+  --color-subtle: #7d8583;
+  --color-line: #2c3230;
+  --color-sage: #a3aeab;
+  --color-sage-dark: #c6cdcb;
+  --color-mist: #66706d;
+  --color-wash: #242a28;
   --font-display: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
@@ -23,11 +23,12 @@ html {
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
+  color-scheme: dark;
   margin: 0;
   font-family: var(--font-sans);
   min-height: 100vh;
 }
 
 ::selection {
-  background: rgba(96, 104, 102, 0.25);
+  background: rgba(163, 174, 171, 0.3);
 }

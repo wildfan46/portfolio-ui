@@ -25,7 +25,7 @@ const Hero: React.FC = () => (
             <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                     href="#projects"
-                    className="inline-flex items-center gap-2 rounded-xl bg-sage px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-sage-dark"
+                    className="inline-flex items-center gap-2 rounded-xl bg-sage px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-sage-dark"
                 >
                     See my work <ArrowRight size={16} />
                 </a>
