@@ -9,16 +9,16 @@ const items = [
 ];
 
 const Nav: React.FC = () => (
-    <header className="sticky top-0 z-40 border-b border-slate-800/60 bg-[#0b0d12]/80 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur">
         <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-            <a href="#top" className="font-mono text-sm font-semibold text-white hover:text-sky-400 transition-colors">
+            <a href="#top" className="font-mono text-sm font-semibold text-ink hover:text-sage transition-colors">
                 {profile.name.split(' ').map(p => p[0]).join('')}
-                <span className="text-sky-400">.</span>
+                <span className="text-sage">.</span>
             </a>
-            <ul className="flex gap-5 text-sm text-slate-400">
+            <ul className="flex gap-5 text-sm text-muted">
                 {items.map(i => (
                     <li key={i.href} className={i.href === '#about' ? 'hidden sm:block' : ''}>
-                        <a href={i.href} className="hover:text-white transition-colors">{i.label}</a>
+                        <a href={i.href} className="hover:text-ink transition-colors">{i.label}</a>
                     </li>
                 ))}
             </ul>

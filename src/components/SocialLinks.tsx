@@ -18,7 +18,7 @@ const SocialLinks: React.FC = () => (
                 title={label}
                 target={href.startsWith('http') ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                className="rounded-lg border border-slate-800 bg-[#12161e] p-2.5 text-slate-400 transition-all hover:border-sky-500/50 hover:text-sky-400"
+                className="rounded-lg border border-line bg-card p-2.5 text-muted transition-all hover:border-sage hover:text-sage"
             >
                 <Icon size={18} />
             </a>

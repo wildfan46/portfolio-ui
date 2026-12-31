@@ -37,7 +37,7 @@ const Contact: React.FC = () => {
     return (
         <Section id="contact" eyebrow="Contact" title="Get in touch">
             <div className="grid gap-10 md:grid-cols-2">
-                <div className="space-y-4 text-slate-400">
+                <div className="space-y-4 text-muted">
                     <p className="leading-relaxed">
                         Have a question, an idea or just want to say hi? Send a note and it lands straight in my
                         Todoist as a task to write back to you.
@@ -46,7 +46,7 @@ const Contact: React.FC = () => {
                 </div>
 
                 {status === 'sent' ? (
-                    <div className="flex items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-emerald-300">
+                    <div className="flex items-center gap-3 rounded-2xl border border-mist bg-wash p-6 text-sage-dark">
                         <CheckCircle2 size={20} /> Thanks! I'll get back to you soon.
                     </div>
                 ) : (
@@ -58,7 +58,7 @@ const Contact: React.FC = () => {
                             aria-label="Your email"
                             value={email}
                             onChange={e => setEmail(e.target.value)}
-                            className="w-full rounded-xl border border-slate-800 bg-[#12161e] p-3 text-sm text-slate-200 outline-none focus:border-sky-500"
+                            className="w-full rounded-xl border border-line bg-card p-3 text-sm text-ink outline-none focus:border-sage"
                         />
                         <textarea
                             required
@@ -67,16 +67,16 @@ const Contact: React.FC = () => {
                             aria-label="Your message"
                             value={message}
                             onChange={e => setMessage(e.target.value)}
-                            className="h-32 w-full resize-none rounded-xl border border-slate-800 bg-[#12161e] p-3 text-sm text-slate-200 outline-none focus:border-sky-500"
+                            className="h-32 w-full resize-none rounded-xl border border-line bg-card p-3 text-sm text-ink outline-none focus:border-sage"
                         />
-                        <div className="flex items-center justify-between text-xs text-slate-500">
+                        <div className="flex items-center justify-between text-xs text-subtle">
                             <span>{message.length}/150</span>
-                            {status === 'error' && <span className="text-red-400">That didn't send. Please try again or email me.</span>}
+                            {status === 'error' && <span className="text-red-700">That didn't send. Please try again or email me.</span>}
                             {!enabled && <span>Form is off in this preview.</span>}
                         </div>
                         <button
                             disabled={!enabled || status === 'sending'}
-                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-sky-500 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="flex w-full items-center justify-center gap-2 rounded-xl bg-sage py-3 text-sm font-semibold text-white transition-colors hover:bg-sage-dark disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <Send size={16} /> {status === 'sending' ? 'Sending…' : 'Send message'}
                         </button>

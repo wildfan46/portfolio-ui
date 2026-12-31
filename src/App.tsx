@@ -17,7 +17,7 @@ const App: React.FC = () => (
             <Experience />
             <Contact />
         </main>
-        <footer className="border-t border-slate-800/60 py-8 text-center font-mono text-xs text-slate-600">
+        <footer className="border-t border-line py-8 text-center font-mono text-xs text-subtle">
             © {new Date().getFullYear()} {profile.name}
         </footer>
     </>

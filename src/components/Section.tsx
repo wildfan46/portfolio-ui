@@ -8,9 +8,9 @@ interface SectionProps {
 }
 
 const Section: React.FC<SectionProps> = ({ id, eyebrow, title, children }) => (
-    <section id={id} className="scroll-mt-24 py-16 md:py-24 border-t border-slate-800/60">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">{eyebrow}</p>
-        <h2 className="mt-2 text-2xl md:text-3xl font-bold tracking-tight text-white">{title}</h2>
+    <section id={id} className="scroll-mt-24 py-16 md:py-24 border-t border-line">
+        <p className="text-xs uppercase tracking-[0.3em] text-sage">{eyebrow}</p>
+        <h2 className="mt-2 font-display text-3xl md:text-4xl font-semibold tracking-tight text-ink">{title}</h2>
         <div className="mt-10">{children}</div>
     </section>
 );
