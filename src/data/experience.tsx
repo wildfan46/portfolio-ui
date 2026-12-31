@@ -7,9 +7,9 @@ export const experiences: Experience[] = [
         roles: [
             {
                 title: "Senior Software Engineer",
-                team: "Parametric Portfolio Management",
+                team: "",
                 date: "2026 - Present",
-                impact: "Build and maintain trading software used by portfolio managers at Parametric, running on AWS ECS services built with Spring Boot and Java.",
+                impact: "Build and maintain trading software hosted in AWS, running on ECS services built with Spring Boot and Java.",
                 tags: [
                     "Java",
                     "Spring Boot",
@@ -39,7 +39,7 @@ export const experiences: Experience[] = [
                 title: "Software Engineer",
                 team: "Business Insights",
                 date: "2024 - 2025",
-                impact: "Architected a new product that delivers insights to business banking customers.",
+                impact: "Architected a new insights product for business banking customers and took it from zero to a working proof of concept.",
                 tags: [
                     "Python",
                     "Angular",
@@ -76,7 +76,7 @@ export const experiences: Experience[] = [
                 title: "Software Engineer",
                 team: "Workflow",
                 date: "2020 - 2022",
-                impact: "Completed a multi-year migration to the cloud and rebuilt the integration test suite so the team could release with more confidence.",
+                impact: "Worked on the core Workflow platform that served 100% of the company's traffic. Completed a multi-year migration to the cloud and rebuilt the integration test suite so the team could release with more confidence.",
                 tags: [
                     "Java",
                     "Spring Boot",

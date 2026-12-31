@@ -19,7 +19,7 @@ const Experience: React.FC = () => (
                                     <h4 className="font-semibold text-ink">{role.title}</h4>
                                     <span className="font-mono text-xs text-subtle">{role.date}</span>
                                 </div>
-                                <p className="text-sm text-sage">{role.team}</p>
+                                {role.team && <p className="text-sm text-sage">{role.team}</p>}
                                 <p className="mt-2 text-sm leading-relaxed text-muted">{role.impact}</p>
                                 {role.highlights && role.highlights.length > 0 && (
                                     <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-muted marker:text-mist">
