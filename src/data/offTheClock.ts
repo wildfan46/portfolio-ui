@@ -14,6 +14,6 @@ export const offTheClock: OffTheClockItem[] = [
     },
     {
         title: "Engines and tinkering",
-        description: "I love tinkering with engines and anything mechanical. That's what pulled me toward welding, and I'm starting a class in January 2027.",
+        description: "I love tinkering with engines and anything mechanical. Making things run, and then run better, is the whole fun of it.",
     },
 ];
