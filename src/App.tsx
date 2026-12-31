@@ -12,9 +12,9 @@ const App: React.FC = () => (
         <Nav />
         <main className="mx-auto max-w-5xl px-6">
             <Hero />
-            <About />
-            <Projects />
             <Experience />
+            <Projects />
+            <About />
             <Contact />
         </main>
         <footer className="border-t border-line py-8 text-center font-mono text-xs text-subtle">
