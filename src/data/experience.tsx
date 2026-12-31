@@ -9,10 +9,12 @@ export const experiences: Experience[] = [
                 title: "Senior Software Engineer",
                 team: "Parametric Portfolio Management",
                 date: "2026 - Present",
-                impact: "Maintained trading tools used by portfolio managers at Parametric",
+                impact: "Build and maintain trading software used by portfolio managers at Parametric, running on AWS ECS services built with Spring Boot and Java.",
                 tags: [
                     "Java",
+                    "Spring Boot",
                     "AWS",
+                    "ECS",
                     "Agile"
                 ]
             }
