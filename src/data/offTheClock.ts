@@ -5,15 +5,15 @@ export interface OffTheClockItem {
 
 export const offTheClock: OffTheClockItem[] = [
     {
-        title: "Learning to weld",
-        description: "Starting a welding class in January 2027. The goal is building things for family projects, and maybe a few to sell.",
+        title: "Family and friends",
+        description: "Time with my kids, family and friends comes first. It's also why I love fantasy football: a whole season of reasons to stay in touch.",
     },
     {
-        title: "Fantasy football",
-        description: "Managing my teams with far more code than any league needs. See the Fantasy Football Assistant above.",
+        title: "Anything outdoors",
+        description: "I'll do almost anything outside. I even automated my yard work around the weather forecast, so I know exactly when to get out there.",
     },
     {
-        title: "Weather-run yard work",
-        description: "My mowing and weeding schedule is set by a weather forecast and a Lambda, so the lawn is technically automated.",
+        title: "Engines and tinkering",
+        description: "I love tinkering with engines and anything mechanical. That's what pulled me toward welding, and I'm starting a class in January 2027.",
     },
 ];
