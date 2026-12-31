@@ -1,7 +1,4 @@
-export interface OffTheClockItem {
-    title: string;
-    description: string;
-}
+import type { OffTheClockItem } from '../types';
 
 export const offTheClock: OffTheClockItem[] = [
     {

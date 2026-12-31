@@ -1,10 +1,10 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import Section from './Section';
-import { useProjects } from '../hooks/useProjects';
+import { useSiteData } from '../site/context';
 
 const Projects: React.FC = () => {
-    const projects = useProjects();
+    const { projects } = useSiteData();
     return (
         <Section id="projects" eyebrow="Projects" title="Things I've built">
             <div className="grid gap-5 md:grid-cols-2">

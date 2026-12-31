@@ -9,7 +9,7 @@ The source for [austinluing.com](https://www.austinluing.com): a single-page por
 
 - **Hero:** name, current role, summary and links
 - **Experience:** a timeline of roles with impact and tech tags
-- **Projects:** cards linking to each project's repository, loaded from [portfolio-ui-bff](https://github.com/wildfan46/portfolio-ui-bff) with a bundled copy as the fallback
+- **Projects:** cards linking to each project's repository
 - **Skills:** grouped by backend, frontend and cloud
 - **Off the clock:** a few things outside of work
 - **Contact:** a short form that posts to [portfolio-ui-bff](https://github.com/wildfan46/portfolio-ui-bff), which adds a Todoist task
@@ -26,15 +26,15 @@ The source for [austinluing.com](https://www.austinluing.com): a single-page por
 ```
 src/
 ├── components/   # Nav, Hero, Experience, Projects, About (skills), OffTheClock, Contact, EasterEgg
-├── data/         # Site content: profile, experience, projects (fallback), skills, offTheClock
-├── hooks/        # useProjects: loads project cards from the BFF
+├── data/         # Bundled site content: profile, experience, projects, skills, offTheClock
+├── site/         # Loads content from the BFF and falls back to data/ section by section
 ├── App.tsx       # Page layout and section order
 ├── index.css     # Tailwind import and theme colors and fonts
 └── types.tsx     # Shared types
 public/           # Logo, avatar and social preview images
 ```
 
-Most content changes only touch files in `src/data/`.
+Content comes from the BFF where it serves a section, and from `src/data/` otherwise (see below).
 
 ## Development
 
@@ -49,9 +49,21 @@ npm run coverage # tests with a coverage report (100% required in CI)
 
 Tests use [Vitest](https://vitest.dev) and [Testing Library](https://testing-library.com) and sit next to the code they cover (`*.test.ts` and `*.test.tsx`). The data tests check things like role order and project links, so a content edit that breaks them is worth a second look.
 
-The contact form and the project cards use the BFF at `https://api.austinluing.com` by default. Set `VITE_API_URL` to point them elsewhere, or to an empty string to turn both calls off (the site then shows the bundled projects in `src/data/project.tsx`).
+The contact form and the site content use the BFF at `https://api.austinluing.com` by default. Set `VITE_API_URL` to point them elsewhere, or to an empty string to turn both calls off and show only the bundled content.
 
-The project cards come from the BFF's `src/projects.json`. The copy in `src/data/project.tsx` shows first and stays if that call fails, so keep the two in step.
+### Content from the BFF
+
+On load the site makes one call, `GET {VITE_API_URL}?view=site`, and swaps in each section the response contains:
+
+| Response key | Section | Bundled copy |
+| --- | --- | --- |
+| `profile` | Name, location, summary and links (the avatar always comes from the site) | `src/data/profile.ts` |
+| `experience` | Experience | `src/data/experience.tsx` |
+| `projects` | Projects | `src/data/project.tsx` |
+| `skills` | Skills | `src/data/skills.ts` |
+| `offTheClock` | Off the clock | `src/data/offTheClock.ts` |
+
+A section the BFF leaves out, or sends in the wrong shape, keeps its bundled copy. So sections can move to the BFF one at a time; keep the bundled copy in step until the BFF serves it.
 
 ## Deployment
 
