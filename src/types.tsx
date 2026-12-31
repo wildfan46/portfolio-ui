@@ -21,9 +21,3 @@ export interface Role {
     highlights?: string[];
     tags: string[];
 }
-
-export interface Principle {
-    title: string;
-    description: string;
-    icon: React.ReactNode;
-}

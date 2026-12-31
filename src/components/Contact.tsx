@@ -62,15 +62,15 @@ const Contact: React.FC = () => {
                         />
                         <textarea
                             required
-                            maxLength={150}
-                            placeholder="Your message (150 characters max)"
+                            maxLength={1000}
+                            placeholder="Your message"
                             aria-label="Your message"
                             value={message}
                             onChange={e => setMessage(e.target.value)}
-                            className="h-32 w-full resize-none rounded-xl border border-line bg-card p-3 text-sm text-ink outline-none focus:border-sage"
+                            className="h-40 w-full resize-none rounded-xl border border-line bg-card p-3 text-sm text-ink outline-none focus:border-sage"
                         />
                         <div className="flex items-center justify-between text-xs text-subtle">
-                            <span>{message.length}/150</span>
+                            <span>{message.length}/1000</span>
                             {status === 'error' && <span className="text-red-300">That didn't send. Please try again or email me.</span>}
                             {!enabled && <span>Form is off in this preview.</span>}
                         </div>

@@ -4,7 +4,7 @@ import { profile } from '../data/profile';
 const items = [
     { href: '#experience', label: 'Experience' },
     { href: '#projects', label: 'Projects' },
-    { href: '#about', label: 'About' },
+    { href: '#skills', label: 'Skills' },
     { href: '#contact', label: 'Contact' },
 ];
 
@@ -16,7 +16,7 @@ const Nav: React.FC = () => (
             </a>
             <ul className="flex gap-5 text-sm text-muted">
                 {items.map(i => (
-                    <li key={i.href} className={i.href === '#about' ? 'hidden sm:block' : ''}>
+                    <li key={i.href} className={i.href === '#skills' ? 'hidden sm:block' : ''}>
                         <a href={i.href} className="hover:text-ink transition-colors">{i.label}</a>
                     </li>
                 ))}
