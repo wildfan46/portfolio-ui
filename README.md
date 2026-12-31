@@ -42,13 +42,17 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
 npm run lint
+npm test         # run the tests once
+npm run coverage # tests with a coverage report (100% required in CI)
 ```
+
+Tests use [Vitest](https://vitest.dev) and [Testing Library](https://testing-library.com) and sit next to the code they cover (`*.test.ts` and `*.test.tsx`). The data tests check things like role order and project links, so a content edit that breaks them is worth a second look.
 
 The contact form posts to `https://api.austinluing.com` by default. Set `VITE_API_URL` to point it elsewhere, or to an empty string to turn the form off.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which deploys to the Fly.io app `luing-ui` with `flyctl deploy --remote-only`, using the `Dockerfile` and `fly.toml` in this repo.
+Every pull request runs lint, tests with coverage and the build. Pushing to `main` runs the same checks in `.github/workflows/deploy.yml`, then deploys to the Fly.io app `luing-ui` with `flyctl deploy --remote-only`, using the `Dockerfile` and `fly.toml` in this repo.
 
 ## License
 

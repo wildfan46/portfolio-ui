@@ -13,7 +13,7 @@ permissions:
 jobs:
   # Runs on every pull request and push. Needs no Fly.io token.
   lint-build:
-    name: Lint and Build
+    name: Lint, Test and Build
     runs-on: ubuntu-latest
 
     steps:
@@ -31,11 +31,14 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Test (100% coverage required)
+        run: npm run coverage
+
       - name: Build
         run: npm run build
 
   # Deploys only on pushes to main or a manual run, never on pull requests,
-  # and only after lint and build have passed.
+  # and only after lint, tests and build have passed.
   deploy:
     name: Deploy to Fly
     needs: lint-build
