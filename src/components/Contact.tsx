@@ -2,9 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import Section from './Section';
 import SocialLinks from './SocialLinks';
-
-// Set VITE_API_URL to an empty string to turn the form off (e.g. for previews).
-const API_URL: string = import.meta.env.VITE_API_URL ?? 'https://api.austinluing.com';
+import { API_URL } from '../config';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 

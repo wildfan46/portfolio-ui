@@ -1,5 +1,8 @@
 import type { Project } from '../types';
 
+// The site loads its project cards from the BFF (portfolio-ui-bff src/projects.json).
+// This copy shows first and stays if that call fails, so keep the two in step.
+
 export const projects: Project[] = [
     {
         title: "Fantasy Football Assistant",
