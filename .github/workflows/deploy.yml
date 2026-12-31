@@ -1,16 +1,49 @@
-name: Deploy UI to Fly
+name: CI/CD
+
 on:
+  pull_request:
+    branches: [ "main" ]
   push:
-    branches:
-      - main
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
-    name: Build and Deploy
+  # Runs on every pull request and push. Needs no Fly.io token.
+  lint-build:
+    name: Lint and Build
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "25"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+  # Deploys only on pushes to main or a manual run, never on pull requests,
+  # and only after lint and build have passed.
+  deploy:
+    name: Deploy to Fly
+    needs: lint-build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
 
       - name: Setup Flyctl
         uses: superfly/flyctl-actions/setup-flyctl@master
